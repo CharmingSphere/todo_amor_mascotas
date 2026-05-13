@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo Amor Mascotas | Comunidad</title>
+    <!-- Script de Iconos -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Vinculación con tu archivo CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- SIDEBAR -->
+        <aside class="sidebar" role="navigation">
+            <div class="brand">
+                <!-- Reemplazo del icono por tu logo personalizado -->
+                <img src="/assets/images/logo.png" alt="Todo Amor Mascotas Logo" class="brand-logo-img">
+                <div class="brand-name">
+                    Todo Amor
+                    <span class="brand-sub">Mascotas</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-link active"><i class="ph ph-house"></i> <span>Inicio</span></a>
+                <a href="#" class="nav-link"><i class="ph ph-users"></i> <span>Comunidad</span></a>
+                <a href="#" class="nav-link"><i class="ph ph-chat-circle"></i> <span>Foros</span></a>
+                <a href="#" class="nav-link"><i class="ph ph-calendar-blank"></i> <span>Eventos</span></a>
+                <a href="#" class="nav-link"><i class="ph ph-book-open"></i> <span>Blog y consejos</span></a>
+                <a href="#" class="nav-link"><i class="ph ph-heart"></i> <span>Historias</span></a>
+                <a href="#" class="nav-link"><i class="ph ph-map-pin"></i> <span>Directorio</span></a>
+                <!-- Nueva sección de Emergencia integrada en el menú -->
+                <a href="#" class="nav-link emergency-link"><i class="ph-fill ph-first-aid-kit"></i> <span>Emergencias</span></a>
+            </nav>
+
+            <div class="sidebar-card">
+                <p class="card-title">Juntos somos una comunidad más fuerte 💜</p>
+                <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?q=80&w=200&auto=format&fit=crop" alt="Mascotas" class="card-img">
+                <button class="btn-invite"><i class="ph ph-paper-plane-tilt"></i> Invita a un amigo</button>
+            </div>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main-layout">
+            <header class="top-bar">
+                <div class="search-box">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="search" placeholder="Buscar en la comunidad...">
+                </div>
+                
+                <div class="top-actions">
+                    <button class="notification-btn">
+                        <i class="ph ph-bell"></i>
+                        <span class="notification-dot">3</span>
+                    </button>
+                    <div class="user-profile">
+                        <img src="https://i.pravatar.cc/100?u=ana" alt="Ana" class="avatar">
+                        <div class="user-meta">
+                            <span class="user-greeting">¡Hola, Ana!</span>
+                            <span class="user-status">Nivel 2 • Cuidador</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="hero-banner">
+                <div class="hero-content">
+                    <h1>Una comunidad que <br><span>ama y cuida</span> a los suyos 💜</h1>
+                    <p>Un lugar para compartir, aprender y crecer junto a personas que aman a sus mascotas tanto como tú.</p>
+                </div>
+                <div class="hero-visual">
+                    <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?q=80&w=500&auto=format&fit=crop" alt="Mascotas">
+                </div>
+            </section>
+
+            <section class="quick-access">
+                <div class="access-item lila">
+                    <div class="icon-bg"><i class="ph ph-users-three"></i></div>
+                    <p><strong>Conoce</strong> otros miembros</p>
+                </div>
+                <div class="access-item rosa">
+                    <div class="icon-bg"><i class="ph ph-heart"></i></div>
+                    <p><strong>Comparte</strong> tu historia</p>
+                </div>
+                <div class="access-item crema">
+                    <div class="icon-bg"><i class="ph ph-chat-circle-dots"></i></div>
+                    <p><strong>Haz una</strong> pregunta</p>
+                </div>
+                <div class="access-item verde">
+                    <div class="icon-bg"><i class="ph ph-calendar"></i></div>
+                    <p><strong>Encuentra</strong> eventos</p>
+                </div>
+            </section>
+
+            <!-- FEED DE NOTICIAS -->
+            <section class="feed-section">
+                <div class="section-header">
+                    <h2>Lo más reciente</h2>
+                    <a href="#" class="link-all">Ver todo</a>
+                </div>
+
+                <div class="feed-grid">
+                    <article class="feed-card">
+                        <header class="post-header">
+                            <img src="https://i.pravatar.cc/50?u=maria" class="post-avatar">
+                            <span class="post-author">María & Milo</span>
+                            <span class="post-time">2h</span>
+                        </header>
+                        <div class="post-media">
+                            <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?q=80&w=600&auto=format&fit=crop">
+                        </div>
+                        <p class="post-body">¡Milo tuvo su primera aventura en la montaña! 🏔️</p>
+                        <footer class="post-footer">
+                            <button class="stat"><i class="ph ph-heart"></i> 128</button>
+                            <button class="stat"><i class="ph ph-chat-circle"></i> 23</button>
+                        </footer>
+                    </article>
+
+                    <article class="feed-card">
+                        <header class="post-header">
+                            <img src="https://i.pravatar.cc/50?u=carlos" class="post-avatar">
+                            <span class="post-author">Carlos & Nala</span>
+                            <span class="post-time">5h</span>
+                        </header>
+                        <div class="post-media">
+                            <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80&w=600&auto=format&fit=crop">
+                        </div>
+                        <p class="post-body">Consejos para que tu gato esté feliz en casa 🐱✨</p>
+                        <footer class="post-footer">
+                            <button class="stat"><i class="ph ph-heart"></i> 98</button>
+                            <button class="stat"><i class="ph ph-chat-circle"></i> 12</button>
+                        </footer>
+                    </article>
+
+                    <article class="feed-card">
+                        <header class="post-header">
+                            <img src="https://i.pravatar.cc/50?u=lucia" class="post-avatar">
+                            <span class="post-author">Lucía & Simón</span>
+                            <span class="post-time">1d</span>
+                        </header>
+                        <div class="post-media">
+                            <img src="https://images.unsplash.com/photo-1591769225440-811ad7d6eca3?q=80&w=600&auto=format&fit=crop">
+                        </div>
+                        <p class="post-body">Simón y su amor por el parque 🌳💚</p>
+                        <footer class="post-footer">
+                            <button class="stat"><i class="ph ph-heart"></i> 86</button>
+                            <button class="stat"><i class="ph ph-chat-circle"></i> 15</button>
+                        </footer>
+                    </article>
+
+                    <article class="feed-card">
+                        <header class="post-header">
+                            <img src="https://i.pravatar.cc/50?u=roberto" class="post-avatar">
+                            <span class="post-author">Roberto & Bruno</span>
+                            <span class="post-time">2d</span>
+                        </header>
+                        <div class="post-media">
+                            <img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?q=80&w=600&auto=format&fit=crop">
+                        </div>
+                        <p class="post-body">Bruno estrenando su nuevo collar 🐕💎</p>
+                        <footer class="post-footer">
+                            <button class="stat"><i class="ph ph-heart"></i> 210</button>
+                            <button class="stat"><i class="ph ph-chat-circle"></i> 45</button>
+                        </footer>
+                    </article>
+
+                    <article class="feed-card">
+                        <header class="post-header">
+                            <img src="https://i.pravatar.cc/50?u=elena" class="post-avatar">
+                            <span class="post-author">Elena & Luna</span>
+                            <span class="post-time">3d</span>
+                        </header>
+                        <div class="post-media">
+                            <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?q=80&w=600&auto=format&fit=crop">
+                        </div>
+                        <p class="post-body">Siestas infinitas bajo el sol ☀️💤</p>
+                        <footer class="post-footer">
+                            <button class="stat"><i class="ph ph-heart"></i> 154</button>
+                            <button class="stat"><i class="ph ph-chat-circle"></i> 18</button>
+                        </footer>
+                    </article>
+
+                    <article class="feed-card">
+                        <header class="post-header">
+                            <img src="https://i.pravatar.cc/50?u=pedro" class="post-avatar">
+                            <span class="post-author">Pedro & Toby</span>
+                            <span class="post-time">4d</span>
+                        </header>
+                        <div class="post-media">
+                            <img src="https://images.unsplash.com/photo-1534361960057-19889db9621e?q=80&w=600&auto=format&fit=crop">
+                        </div>
+                        <p class="post-body">¿Alguien dijo galletas? 🦴👀</p>
+                        <footer class="post-footer">
+                            <button class="stat"><i class="ph ph-heart"></i> 320</button>
+                            <button class="stat"><i class="ph ph-chat-circle"></i> 67</button>
+                        </footer>
+                    </article>
+                </div>
+            </section>
+
+            <!-- HISTORIAS (PURAS IMÁGENES DE MASCOTAS) -->
+            <section class="stories-banner">
+                <div class="banner-content">
+                    <h3>Historias que inspiran 💜</h3>
+                    <p>Historias reales de nuestros mejores amigos.</p>
+                    <button class="btn-secondary">Ver todas</button>
+                </div>
+                <div class="banner-stack">
+                    <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?q=80&w=200&auto=format&fit=crop" class="img-tilt-left" alt="Perro feliz">
+                    <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80&w=200&auto=format&fit=crop" class="img-center" alt="Gatito curioso">
+                    <img src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?q=80&w=200&auto=format&fit=crop" class="img-tilt-right" alt="Mascota rescatada">
+                </div>
+            </section>
+
+            <footer class="community-info">
+                <div class="info-block">
+                    <i class="ph ph-shield-check"></i>
+                    <div class="text"><strong>Información confiable</strong><p>Validado por expertos.</p></div>
+                </div>
+                <div class="info-block">
+                    <i class="ph ph-users"></i>
+                    <div class="text"><strong>Comunidad real</strong><p>Conecta con otros.</p></div>
+                </div>
+                <div class="info-block">
+                    <i class="ph ph-paw-print"></i>
+                    <div class="text"><strong>Espacios seguros</strong><p>Ambiente positivo.</p></div>
+                </div>
+            </footer>
+        </main>
+
+        <!-- PANEL DERECHO -->
+        <aside class="widgets-panel">
+            <div class="widget-card pet-profile">
+                <div class="pet-photo-container">
+                    <img src="https://images.unsplash.com/photo-1583511655826-05700d52f4d9?q=80&w=150&auto=format&fit=crop" class="pet-avatar" alt="Lola">
+                    <button class="edit-btn"><i class="ph ph-pencil-simple"></i></button>
+                </div>
+                <h3 class="pet-name">Lola</h3>
+                <p class="pet-details">3 años · Mestiza</p>
+                <span class="verified-badge"><i class="ph-fill ph-check-circle"></i> Verificado</span>
+                <div class="progression-area">
+                    <div class="labels"><span>Nivel Actual</span><span>350 / 500 XP</span></div>
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width: 70%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="widget-card events-widget">
+                <div class="widget-header"><h3>Próximos eventos</h3></div>
+                <div class="event-item">
+                    <div class="event-date"><span class="day">25</span><span class="month">MAY</span></div>
+                    <div class="event-info">
+                        <h4>Picnic pet friendly</h4>
+                        <button class="status-btn joined">Te unirás</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="widget-card benefits-banner">
+                <div class="icon-gift"><i class="ph ph-gift"></i></div>
+                <div class="text"><strong>Beneficios exclusivos</strong><p>Descuentos premium.</p></div>
+            </div>
+        </aside>
+
+        <!-- NAV MÓVIL -->
+        <nav class="mobile-nav">
+            <a href="#" class="active"><i class="ph ph-house"></i></a>
+            <a href="#"><i class="ph ph-users"></i></a>
+            <a href="#"><i class="ph ph-calendar-blank"></i></a>
+            <a href="#"><i class="ph ph-user"></i></a>
+        </nav>
+    </div>
+
+</body>
+</html>

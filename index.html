@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Todo Amor Mascotas</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+
+  <!-- AOS Animations -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#fdfbf7;
+      color:#333;
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    section{
+      padding:100px 8%;
+    }
+
+   /* ================= NAVBAR ================= */
+
+.navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:20px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+  transition:0.4s ease;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(14px);
+}
+
+.navbar.scrolled{
+  background:#ffffffef;
+  box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+.logo{
+  font-size:1.6rem;
+  font-weight:700;
+  color:white;
+  z-index:1001;
+}
+
+.navbar.scrolled .logo{
+  color:#5c4033;
+}
+
+.nav-links{
+  display:flex;
+  gap:30px;
+  transition:0.4s;
+}
+
+.nav-links a{
+  color:white;
+  font-weight:500;
+  transition:0.3s;
+  position:relative;
+}
+
+.nav-links a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-5px;
+  width:0%;
+  height:2px;
+  background:#d4a373;
+  transition:0.3s;
+}
+
+.nav-links a:hover::after{
+  width:100%;
+}
+
+.navbar.scrolled .nav-links a{
+  color:#333;
+}
+
+/* MENU BUTTON */
+
+.menu-toggle{
+  display:none;
+  font-size:2rem;
+  color:white;
+  cursor:pointer;
+  z-index:1001;
+}
+
+.navbar.scrolled .menu-toggle{
+  color:#333;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+  .menu-toggle{
+    display:block;
+  }
+
+  .nav-links{
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:280px;
+    height:100vh;
+    background:white;
+    flex-direction:column;
+    padding:120px 40px;
+    gap:25px;
+    box-shadow:-10px 0 30px rgba(0,0,0,0.08);
+  }
+
+  .nav-links.active{
+    right:0;
+  }
+
+  .nav-links a{
+    color:#333 !important;
+    font-size:1.1rem;
+  }
+
+}
+    /* ================= HERO ================= */
+
+    .hero{
+      height:100vh;
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+
+    .hero video{
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .overlay{
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,0,0.45);
+    }
+
+    .hero-content{
+      position:relative;
+      z-index:2;
+      text-align:center;
+      color:white;
+      max-width:850px;
+      padding:20px;
+    }
+
+    .hero-content h1{
+      font-size:2.5rem;
+      margin-bottom:20px;
+      line-height:1.1;
+    }
+
+    .hero-buttons{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:15px 32px;
+      border-radius:50px;
+      font-weight:600;
+      transition:0.4s;
+      border:none;
+      cursor:pointer;
+      font-size:1rem;
+    }
+
+    .btn-secondary{
+      background:#d4a373;
+      color:white;
+    }
+
+    .btn-secondary:hover{
+      background:#b07d4f;
+      transform:translateY(-3px);
+    }
+
+        .hero-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    text-align: center;
+    color: #ffffff;
+    line-height: 1.1;
+    padding: 0 20px; /* Evita que el texto toque los bordes en móviles */
+}
+
+.text-sans {
+    font-family: 'Montserrat', sans-serif;
+    /* Mínimo: 1.8rem | Flexible: 5vw | Máximo: 3.5rem */
+    font-size: clamp(1.8rem, 5vw, 3.5rem); 
+    font-weight: 700;
+    text-transform: none;
+}
+
+.text-script {
+    font-family: 'Caveat', cursive;
+    /* Mínimo: 2.8rem | Flexible: 8vw | Máximo: 6rem */
+    font-size: clamp(2.8rem, 8vw, 6rem); 
+    color: #ffffff;
+    margin: -5px 0; 
+    transform: rotate(-2deg);
+    display: block; /* Asegura que tome su propio espacio */
+}
+
+.small {
+    /* Mínimo: 1.2rem | Flexible: 2vw | Máximo: 1.8rem */
+    font-size: clamp(1.2rem, 2vw, 1.8rem);
+    margin-top: 15px;
+    font-weight: 400; /* Un poco más ligera para que no compita */
+}
+
+    /* ================= ABOUT ================= */
+
+    .about{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:60px;
+      align-items:center;
+    }
+
+    .about img{
+      width:100%;
+      border-radius:25px;
+      object-fit:cover;
+      min-height:450px;
+    }
+
+    .section-title{
+      font-size:2.8rem;
+      margin-bottom:25px;
+      color:#5c4033;
+    }
+
+    .about p{
+      margin-bottom:20px;
+      line-height:1.9;
+      color:#666;
+    }
+
+    /* ================= SERVICES ================= */
+
+    .services{
+      background:#fff;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:30px;
+      margin-top:50px;
+    }
+
+    .card{
+      background:#f9f6f1;
+      padding:40px 30px;
+      border-radius:25px;
+      transition:0.4s;
+      box-shadow:0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+    }
+
+    .card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+      border-radius:18px;
+      margin-bottom:25px;
+    }
+
+    .card h3{
+      margin-bottom:15px;
+      color:#5c4033;
+    }
+
+    .card p{
+      color:#666;
+      line-height:1.7;
+    }
+
+    /* ================= COMMUNITY ================= */
+
+    .community{
+      background:#eef5f1;
+      text-align:center;
+    }
+
+    .community-grid{
+      margin-top:50px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .community-box{
+      background:white;
+      padding:35px;
+      border-radius:25px;
+    }
+
+    .community-box img{
+      width:100%;
+      border-radius:18px;
+      margin-bottom:20px;
+      height:220px;
+      object-fit:cover;
+    }
+
+    /* ================= CTA ================= */
+
+    .cta{
+      position:relative;
+      text-align:center;
+      color:white;
+      overflow:hidden;
+    }
+
+    .cta::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:url('https://images.unsplash.com/photo-1517849845537-4d257902454a?q=80&w=1400') center/cover;
+      filter:brightness(0.4);
+    }
+
+    .cta-content{
+      position:relative;
+      z-index:2;
+    }
+
+    .cta h2{
+      font-size:3rem;
+      margin-bottom:20px;
+    }
+
+    .cta p{
+      max-width:700px;
+      margin:auto;
+      margin-bottom:35px;
+      line-height:1.8;
+    }
+
+    /* ================= FOOTER ================= */
+
+    footer{
+      background:#2f2a26;
+      color:#ddd;
+      padding:70px 8% 30px;
+    }
+
+    .footer-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:40px;
+      margin-bottom:40px;
+    }
+
+    footer h3{
+      margin-bottom:20px;
+      color:white;
+    }
+
+    footer p,
+    footer a{
+      color:#cfcfcf;
+      line-height:2;
+      font-size:0.95rem;
+    }
+
+    .footer-bottom{
+      border-top:1px solid rgba(255,255,255,0.1);
+      padding-top:20px;
+      text-align:center;
+      color:#aaa;
+      font-size:0.9rem;
+    }
+
+    .logo img {
+    width: 10vh;      /* Tamaño pequeño */
+    height: auto;
+    object-fit: contain;
+    display: block;
+    }
+
+
+  </style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar" id="navbar">
+
+  <div class="logo">
+    <img src="/assets/images/logo.png" alt="Logo">
+  </div>
+
+  <!-- BOTON MENU -->
+  <div class="menu-toggle" id="menu-toggle">
+    ☰
+  </div>
+
+  <div class="nav-links" id="nav-links">
+
+    <a href="index.html">Inicio</a>
+    <a href="login.html">Inicia Sesión</a>
+    <a href="seguros.html">Servicios</a>
+    <a href="blog.html">Blog</a>
+    <a href="memoriales.html">Memoriales</a>
+    <a href="contacto.html">Contacto</a>
+
+  </div>
+
+</nav>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+  <video autoplay muted loop playsinline>
+    <source src="/assets/videos/hero_video.mp4" type="video/mp4">
+  </video>
+
+  <div class="overlay"></div>
+
+  <div class="hero-content" data-aos="fade-up">
+
+<h1 class="hero-title">
+  <span class="text-sans">Hay huellas</span>
+  <span class="text-script">del CORAZÓN</span>
+  <span class="text-sans small">...que nunca se borran.</span>
+</h1>
+
+
+    <div class="hero-buttons">
+
+
+      <button class="btn btn-secondary">
+        ¡Únete a nosotros!
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ================= ABOUT ================= -->
+
+<section class="about" id="about">
+
+  <div data-aos="fade-right">
+
+    <h2 class="section-title">
+      Cuando el amor es real, siempre merece un adiós digno
+    </h2>
+
+     <p>
+      Todo Amor Mascotas nace para acompañar a quienes aman a sus mascotas como parte de la familia. Un espacio donde el recuerdo, el cariño y la comunidad permanecen incluso después de la despedida.
+    </p>
+    <p>
+      Por eso creamos un espacio donde las familias puedan encontrar acompañamiento, comprensión y una comunidad que entiende lo profundo que puede ser este vínculo.
+    </p>
+
+    <p>
+      Aquí el amor por ellos no termina. Se transforma en memoria, homenaje y conexión.
+    </p>
+
+  </div>
+
+  <div data-aos="fade-left">
+    <img src="/assets/images/labrador.jpeg" alt="">
+  </div>
+
+</section>
+
+  <!-- ================= SERVICES ================= -->
+
+<section class="services" id="services">
+
+  <div data-aos="fade-up">
+
+    <h2 class="section-title" style="text-align:center;">
+      Acompañamos cada despedida con amor y respeto
+    </h2>
+
+    <p style="
+      text-align:center;
+      max-width:800px;
+      margin:auto;
+      color:#666;
+      line-height:1.9;
+      margin-top:20px;
+    ">
+      Nuestro propósito es brindarte tranquilidad en uno de los momentos más sensibles, cuidando cada detalle para honrar la vida y el recuerdo de quienes siempre formarán parte de nuestra familia.
+    </p>
+
+  </div>
+
+  <div class="cards">
+
+    <div class="card" data-aos="zoom-in">
+
+      <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?q=80&w=1200">
+
+      <h3>
+        Recolección con sensibilidad y cuidado
+      </h3>
+
+      <p>
+        Nos encargamos del traslado de tu compañero con el respeto y la delicadeza que merece, para que tú puedas enfocarte en despedirte con calma y amor.
+      </p>
+
+    </div>
+
+    <div class="card" data-aos="zoom-in" data-aos-delay="150">
+
+      <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?q=80&w=1200">
+
+      <h3>
+        Cremación y homenaje memorial
+      </h3>
+
+      <p>
+        Cada proceso está pensado para preservar el recuerdo de quienes dejaron huellas imborrables, entregando una urna, placa y memorial lleno de significado.
+      </p>
+
+    </div>
+
+    <div class="card" data-aos="zoom-in" data-aos-delay="300">
+
+      <img src="https://images.unsplash.com/photo-1519052537078-e6302a4968d4?q=80&w=1200">
+
+      <h3>
+        Protección para toda la vida
+      </h3>
+
+      <p>
+        Nuestros planes buscan darte tranquilidad y respaldo emocional para que nunca tengas que enfrentar estos momentos sin apoyo.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+ <!-- ================= COMMUNITY ================= -->
+
+<section class="community" id="community">
+
+  <div data-aos="fade-up">
+
+    <h2 class="section-title">
+      Una comunidad para quienes aman de verdad a sus mascotas
+    </h2>
+
+    <p style="
+      max-width:800px;
+      margin:auto;
+      color:#666;
+      line-height:1.9;
+    ">
+      Comparte historias, recuerdos, consejos y experiencias con personas que entienden el amor incondicional que solo una mascota puede dar.
+    </p>
+
+  </div>
+
+  <div class="community-grid">
+
+    <div class="community-box" data-aos="fade-up">
+
+      <img src="/assets/images/cool.jpeg">
+
+      <h3>
+        Foro Petlover
+      </h3>
+
+      <p>
+        Pregunta, ayuda y conecta con otros amantes de los animales en un espacio lleno de empatía y apoyo.
+      </p>
+
+    </div>
+
+    <div class="community-box" data-aos="fade-up" data-aos-delay="150">
+
+      <img src="/assets/images/asd1.jpeg">
+
+      <h3>
+        Blog y consejos
+      </h3>
+
+      <p>
+        Descubre contenido pensado para mejorar la vida de tu mascota y fortalecer el vínculo que comparten.
+      </p>
+
+    </div>
+
+    <div class="community-box" data-aos="fade-up" data-aos-delay="300">
+
+      <img src="https://images.unsplash.com/photo-1519052537078-e6302a4968d4?q=80&w=1200">
+
+      <h3>
+        Memoriales eternos
+      </h3>
+
+      <p>
+        Crea un espacio especial para recordar su historia, compartir fotografías y mantener vivo su recuerdo.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+  <!-- ================= CTA ================= -->
+
+  <section class="cta">
+
+    <div class="cta-content" data-aos="zoom-in">
+
+      <h2>
+        Únete a Todo Amor Mascotas
+      </h2>
+
+      <p>
+        Forma parte de una comunidad donde cada mascota es recordada con amor y cada familia encuentra apoyo, comprensión y compañía.
+      </p>
+
+      <button class="btn btn-primary" href="login.html">
+        Crear cuenta
+        
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+
+  <footer>
+
+    <div class="footer-grid">
+
+      <div>
+        <h3>Todo Amor Mascotas</h3>
+        <p>
+          Comunidad y servicios memoriales para pequeños peludos
+        </p>
+      </div>
+
+      <div>
+        <h3>Enlaces</h3>
+        <a href="#">Inicio</a><br>
+        <a href="#">Servicios</a><br>
+        <a href="#">Comunidad</a><br>
+        <a href="#">Blog</a><br>
+      </div>
+
+      <div>
+        <h3>Contacto</h3>
+        <p>contacto@todoamormascotas.com</p>
+        <p>+52 55 0000 0000</p>
+        <p>Ciudad de México</p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 Todo Amor Mascotas — Todos los derechos reservados
+    </div>
+
+  </footer>
+
+  <!-- ================= AOS ================= -->
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <script>
+
+    AOS.init({
+      duration:1000,
+      once:true
+    });
+
+    const navbar = document.getElementById("navbar");
+
+    window.addEventListener("scroll", () => {
+
+      if(window.scrollY > 50){
+        navbar.classList.add("scrolled");
+      }else{
+        navbar.classList.remove("scrolled");
+      }
+
+    });
+
+    /* ================= MENU MOBILE ================= */
+
+const menuToggle = document.getElementById("menu-toggle");
+const navLinks = document.getElementById("nav-links");
+
+menuToggle.addEventListener("click", () => {
+
+  navLinks.classList.toggle("active");
+
+});
+
+const navItems = document.querySelectorAll(".nav-links a");
+
+navItems.forEach(item => {
+
+  item.addEventListener("click", () => {
+
+    navLinks.classList.remove("active");
+
+  });
+
+});
+
+  </script>
+
+</body>
+</html>
